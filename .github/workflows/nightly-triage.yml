@@ -1,0 +1,32 @@
+name: "Example - scheduled triage"
+
+# How you'd run it on real logs: pull yesterday's logs (S3, a log server...),
+# triage them, and fail the run (alerting the team) on critical findings.
+# Here it runs on the sample logs so the workflow is runnable as-is.
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Triage
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # optional; offline mode without it
+        run: |
+          python -m triage --auth samples/auth.log --web samples/access.log --year 2026 \
+            --format md -o report.md --fail-on critical || echo "CRITICAL=1" >> $GITHUB_ENV
+          cat report.md >> $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: triage-report
+          path: report.md
+      - if: env.CRITICAL == '1'
+        run: echo "::error::Critical findings, see the report" && exit 1

@@ -1,0 +1,132 @@
+Dec 14 09:12:00 web-01 sshd[37481]: Accepted publickey for yotam from 10.0.1.15 port 41526 ssh2: ED25519 SHA256:abc
+Dec 14 09:12:00 web-01 sshd[7168]: Accepted publickey for yotam from 10.0.1.15 port 57559 ssh2: ED25519 SHA256:abc
+Dec 14 09:15:00 web-01 sshd[26996]: Accepted publickey for ops from 10.0.2.8 port 59187 ssh2: ED25519 SHA256:abc
+Dec 14 09:15:00 web-01 sshd[33533]: Accepted publickey for ops from 10.0.2.8 port 46748 ssh2: ED25519 SHA256:abc
+Dec 14 09:20:00 web-01 sshd[6010]: Failed password for admin from 203.0.113.45 port 50000 ssh2
+Dec 14 09:20:03 web-01 sshd[49234]: Failed password for admin from 203.0.113.45 port 50001 ssh2
+Dec 14 09:20:06 web-01 sshd[59812]: Failed password for admin from 203.0.113.45 port 50002 ssh2
+Dec 14 09:20:09 web-01 sshd[34830]: Failed password for admin from 203.0.113.45 port 50003 ssh2
+Dec 14 09:20:12 web-01 sshd[2083]: Failed password for admin from 203.0.113.45 port 50004 ssh2
+Dec 14 09:20:15 web-01 sshd[29745]: Failed password for admin from 203.0.113.45 port 50005 ssh2
+Dec 14 09:20:18 web-01 sshd[51949]: Failed password for admin from 203.0.113.45 port 50006 ssh2
+Dec 14 09:20:21 web-01 sshd[13956]: Failed password for admin from 203.0.113.45 port 50007 ssh2
+Dec 14 09:20:24 web-01 sshd[52789]: Failed password for admin from 203.0.113.45 port 50008 ssh2
+Dec 14 09:20:27 web-01 sshd[47120]: Failed password for admin from 203.0.113.45 port 50009 ssh2
+Dec 14 09:20:30 web-01 sshd[49697]: Failed password for admin from 203.0.113.45 port 50010 ssh2
+Dec 14 09:20:33 web-01 sshd[13893]: Failed password for admin from 203.0.113.45 port 50011 ssh2
+Dec 14 09:20:36 web-01 sshd[51680]: Failed password for admin from 203.0.113.45 port 50012 ssh2
+Dec 14 09:20:39 web-01 sshd[18406]: Failed password for admin from 203.0.113.45 port 50013 ssh2
+Dec 14 09:20:42 web-01 sshd[14184]: Failed password for admin from 203.0.113.45 port 50014 ssh2
+Dec 14 09:20:45 web-01 sshd[37717]: Failed password for admin from 203.0.113.45 port 50015 ssh2
+Dec 14 09:20:48 web-01 sshd[50515]: Failed password for admin from 203.0.113.45 port 50016 ssh2
+Dec 14 09:20:51 web-01 sshd[46955]: Failed password for admin from 203.0.113.45 port 50017 ssh2
+Dec 14 09:20:54 web-01 sshd[55918]: Failed password for admin from 203.0.113.45 port 50018 ssh2
+Dec 14 09:20:57 web-01 sshd[64767]: Failed password for admin from 203.0.113.45 port 50019 ssh2
+Dec 14 09:21:00 web-01 sshd[20413]: Failed password for admin from 203.0.113.45 port 50020 ssh2
+Dec 14 09:21:03 web-01 sshd[49998]: Failed password for admin from 203.0.113.45 port 50021 ssh2
+Dec 14 09:21:06 web-01 sshd[52520]: Failed password for admin from 203.0.113.45 port 50022 ssh2
+Dec 14 09:21:09 web-01 sshd[63148]: Failed password for admin from 203.0.113.45 port 50023 ssh2
+Dec 14 09:21:12 web-01 sshd[2501]: Failed password for admin from 203.0.113.45 port 50024 ssh2
+Dec 14 09:21:15 web-01 sshd[61289]: Failed password for admin from 203.0.113.45 port 50025 ssh2
+Dec 14 09:21:18 web-01 sshd[49453]: Failed password for admin from 203.0.113.45 port 50026 ssh2
+Dec 14 09:21:21 web-01 sshd[48351]: Failed password for admin from 203.0.113.45 port 50027 ssh2
+Dec 14 09:21:24 web-01 sshd[41180]: Failed password for admin from 203.0.113.45 port 50028 ssh2
+Dec 14 09:21:27 web-01 sshd[48153]: Failed password for admin from 203.0.113.45 port 50029 ssh2
+Dec 14 09:21:30 web-01 sshd[2033]: Failed password for admin from 203.0.113.45 port 50030 ssh2
+Dec 14 09:21:33 web-01 sshd[5111]: Failed password for admin from 203.0.113.45 port 50031 ssh2
+Dec 14 09:21:36 web-01 sshd[24193]: Failed password for admin from 203.0.113.45 port 50032 ssh2
+Dec 14 09:21:39 web-01 sshd[14476]: Failed password for admin from 203.0.113.45 port 50033 ssh2
+Dec 14 09:21:42 web-01 sshd[28388]: Failed password for admin from 203.0.113.45 port 50034 ssh2
+Dec 14 09:21:45 web-01 sshd[1852]: Failed password for admin from 203.0.113.45 port 50035 ssh2
+Dec 14 09:21:48 web-01 sshd[55752]: Failed password for admin from 203.0.113.45 port 50036 ssh2
+Dec 14 09:21:51 web-01 sshd[57594]: Failed password for admin from 203.0.113.45 port 50037 ssh2
+Dec 14 09:21:54 web-01 sshd[43046]: Failed password for admin from 203.0.113.45 port 50038 ssh2
+Dec 14 09:21:57 web-01 sshd[48316]: Failed password for admin from 203.0.113.45 port 50039 ssh2
+Dec 14 09:22:00 web-01 sshd[49979]: Failed password for admin from 203.0.113.45 port 50040 ssh2
+Dec 14 09:22:03 web-01 sshd[42300]: Failed password for admin from 203.0.113.45 port 50041 ssh2
+Dec 14 09:22:06 web-01 sshd[36241]: Failed password for admin from 203.0.113.45 port 50042 ssh2
+Dec 14 09:22:09 web-01 sshd[18287]: Failed password for admin from 203.0.113.45 port 50043 ssh2
+Dec 14 09:22:12 web-01 sshd[37552]: Failed password for admin from 203.0.113.45 port 50044 ssh2
+Dec 14 09:22:15 web-01 sshd[24290]: Failed password for admin from 203.0.113.45 port 50045 ssh2
+Dec 14 09:22:18 web-01 sshd[42128]: Failed password for admin from 203.0.113.45 port 50046 ssh2
+Dec 14 09:22:21 web-01 sshd[11724]: Failed password for admin from 203.0.113.45 port 50047 ssh2
+Dec 14 09:22:24 web-01 sshd[38052]: Failed password for admin from 203.0.113.45 port 50048 ssh2
+Dec 14 09:22:27 web-01 sshd[42433]: Failed password for admin from 203.0.113.45 port 50049 ssh2
+Dec 14 09:22:30 web-01 sshd[21688]: Failed password for admin from 203.0.113.45 port 50050 ssh2
+Dec 14 09:22:33 web-01 sshd[24236]: Failed password for admin from 203.0.113.45 port 50051 ssh2
+Dec 14 09:22:36 web-01 sshd[21037]: Failed password for admin from 203.0.113.45 port 50052 ssh2
+Dec 14 09:22:39 web-01 sshd[7898]: Failed password for admin from 203.0.113.45 port 50053 ssh2
+Dec 14 09:22:42 web-01 sshd[3899]: Failed password for admin from 203.0.113.45 port 50054 ssh2
+Dec 14 09:22:45 web-01 sshd[49455]: Failed password for admin from 203.0.113.45 port 50055 ssh2
+Dec 14 09:22:48 web-01 sshd[12480]: Failed password for admin from 203.0.113.45 port 50056 ssh2
+Dec 14 09:22:51 web-01 sshd[46306]: Failed password for admin from 203.0.113.45 port 50057 ssh2
+Dec 14 09:22:54 web-01 sshd[24282]: Failed password for admin from 203.0.113.45 port 50058 ssh2
+Dec 14 09:22:57 web-01 sshd[28591]: Failed password for admin from 203.0.113.45 port 50059 ssh2
+Dec 14 09:23:00 web-01 sshd[46681]: Accepted publickey for dana from 10.0.1.22 port 55535 ssh2: ED25519 SHA256:abc
+Dec 14 09:23:00 web-01 sshd[4873]: Accepted publickey for ops from 10.0.2.8 port 53910 ssh2: ED25519 SHA256:abc
+Dec 14 09:24:00 web-01 sshd[37986]: Accepted publickey for ops from 10.0.2.8 port 42057 ssh2: ED25519 SHA256:abc
+Dec 14 09:36:00 web-01 sshd[38415]: Accepted publickey for ops from 10.0.2.8 port 43859 ssh2: ED25519 SHA256:abc
+Dec 14 09:45:00 web-01 sshd[59915]: Invalid user root from 198.51.100.23 port 41000
+Dec 14 09:45:01 web-01 sshd[2925]: Failed password for invalid user root from 198.51.100.23 port 41000 ssh2
+Dec 14 09:45:20 web-01 sshd[53722]: Invalid user admin from 198.51.100.23 port 41001
+Dec 14 09:45:21 web-01 sshd[47738]: Failed password for invalid user admin from 198.51.100.23 port 41001 ssh2
+Dec 14 09:45:40 web-01 sshd[30822]: Invalid user ubuntu from 198.51.100.23 port 41002
+Dec 14 09:45:41 web-01 sshd[51640]: Failed password for invalid user ubuntu from 198.51.100.23 port 41002 ssh2
+Dec 14 09:46:00 web-01 sshd[7694]: Invalid user test from 198.51.100.23 port 41003
+Dec 14 09:46:01 web-01 sshd[23474]: Failed password for invalid user test from 198.51.100.23 port 41003 ssh2
+Dec 14 09:46:20 web-01 sshd[7992]: Invalid user oracle from 198.51.100.23 port 41004
+Dec 14 09:46:21 web-01 sshd[57238]: Failed password for invalid user oracle from 198.51.100.23 port 41004 ssh2
+Dec 14 09:46:40 web-01 sshd[11084]: Invalid user postgres from 198.51.100.23 port 41005
+Dec 14 09:46:41 web-01 sshd[24847]: Failed password for invalid user postgres from 198.51.100.23 port 41005 ssh2
+Dec 14 09:47:00 web-01 sshd[51952]: Invalid user git from 198.51.100.23 port 41006
+Dec 14 09:47:01 web-01 sshd[58951]: Failed password for invalid user git from 198.51.100.23 port 41006 ssh2
+Dec 14 09:47:20 web-01 sshd[31884]: Invalid user jenkins from 198.51.100.23 port 41007
+Dec 14 09:47:21 web-01 sshd[32851]: Failed password for invalid user jenkins from 198.51.100.23 port 41007 ssh2
+Dec 14 09:55:00 web-01 sshd[49389]: Accepted publickey for dana from 10.0.1.22 port 44238 ssh2: ED25519 SHA256:abc
+Dec 14 09:57:00 web-01 sshd[63109]: Accepted publickey for ops from 10.0.2.8 port 59103 ssh2: ED25519 SHA256:abc
+Dec 14 10:03:00 web-01 sshd[61084]: Accepted publickey for dana from 10.0.1.22 port 52810 ssh2: ED25519 SHA256:abc
+Dec 14 10:18:00 web-01 sshd[7753]: Accepted publickey for ops from 10.0.2.8 port 45922 ssh2: ED25519 SHA256:abc
+Dec 14 10:20:00 web-01 sshd[61518]: Accepted publickey for dana from 10.0.1.22 port 59187 ssh2: ED25519 SHA256:abc
+Dec 14 10:22:00 web-01 sshd[43659]: Accepted publickey for yotam from 10.0.1.15 port 52937 ssh2: ED25519 SHA256:abc
+Dec 14 10:29:00 web-01 sshd[39004]: Accepted publickey for ops from 10.0.2.8 port 56275 ssh2: ED25519 SHA256:abc
+Dec 14 10:30:00 web-01 sshd[6422]: Failed password for deploy from 192.0.2.77 port 33000 ssh2
+Dec 14 10:30:06 web-01 sshd[60750]: Failed password for deploy from 192.0.2.77 port 33001 ssh2
+Dec 14 10:30:12 web-01 sshd[23127]: Failed password for deploy from 192.0.2.77 port 33002 ssh2
+Dec 14 10:30:18 web-01 sshd[53084]: Failed password for deploy from 192.0.2.77 port 33003 ssh2
+Dec 14 10:30:24 web-01 sshd[21874]: Failed password for deploy from 192.0.2.77 port 33004 ssh2
+Dec 14 10:30:30 web-01 sshd[32211]: Failed password for deploy from 192.0.2.77 port 33005 ssh2
+Dec 14 10:30:36 web-01 sshd[59805]: Failed password for deploy from 192.0.2.77 port 33006 ssh2
+Dec 14 10:30:42 web-01 sshd[54864]: Failed password for deploy from 192.0.2.77 port 33007 ssh2
+Dec 14 10:30:48 web-01 sshd[64980]: Failed password for deploy from 192.0.2.77 port 33008 ssh2
+Dec 14 10:30:54 web-01 sshd[9409]: Failed password for deploy from 192.0.2.77 port 33009 ssh2
+Dec 14 10:31:00 web-01 sshd[56703]: Failed password for deploy from 192.0.2.77 port 33010 ssh2
+Dec 14 10:31:06 web-01 sshd[8134]: Failed password for deploy from 192.0.2.77 port 33011 ssh2
+Dec 14 10:31:12 web-01 sshd[35622]: Failed password for deploy from 192.0.2.77 port 33012 ssh2
+Dec 14 10:31:18 web-01 sshd[37924]: Failed password for deploy from 192.0.2.77 port 33013 ssh2
+Dec 14 10:31:30 web-01 sshd[17465]: Accepted password for deploy from 192.0.2.77 port 33099 ssh2
+Dec 14 10:33:00 web-01 sshd[60618]: Accepted publickey for ops from 10.0.2.8 port 41900 ssh2: ED25519 SHA256:abc
+Dec 14 10:38:00 web-01 sshd[2478]: Accepted publickey for ops from 10.0.2.8 port 51370 ssh2: ED25519 SHA256:abc
+Dec 14 10:47:00 web-01 sshd[10960]: Accepted publickey for yotam from 10.0.1.15 port 51208 ssh2: ED25519 SHA256:abc
+Dec 14 10:51:00 web-01 sshd[16772]: Accepted publickey for dana from 10.0.1.22 port 42289 ssh2: ED25519 SHA256:abc
+Dec 14 10:54:00 web-01 sshd[19208]: Accepted publickey for dana from 10.0.1.22 port 58004 ssh2: ED25519 SHA256:abc
+Dec 14 10:56:00 web-01 sshd[17280]: Accepted publickey for dana from 10.0.1.22 port 49822 ssh2: ED25519 SHA256:abc
+Dec 14 11:09:00 web-01 sshd[6632]: Accepted publickey for yotam from 10.0.1.15 port 41228 ssh2: ED25519 SHA256:abc
+Dec 14 11:27:00 web-01 sshd[33447]: Accepted publickey for dana from 10.0.1.22 port 57209 ssh2: ED25519 SHA256:abc
+Dec 14 11:28:00 web-01 sshd[25405]: Accepted publickey for ops from 10.0.2.8 port 46156 ssh2: ED25519 SHA256:abc
+Dec 14 11:35:00 web-01 sshd[34550]: Accepted publickey for yotam from 10.0.1.15 port 43868 ssh2: ED25519 SHA256:abc
+Dec 14 11:36:00 web-01 sshd[4863]: Accepted publickey for yotam from 10.0.1.15 port 56177 ssh2: ED25519 SHA256:abc
+Dec 14 11:50:00 web-01 sshd[48917]: Accepted publickey for yotam from 10.0.1.15 port 41988 ssh2: ED25519 SHA256:abc
+Dec 14 11:51:00 web-01 sshd[38553]: Accepted publickey for yotam from 10.0.1.15 port 58287 ssh2: ED25519 SHA256:abc
+Dec 14 11:54:00 web-01 sshd[51936]: Accepted publickey for ops from 10.0.2.8 port 54011 ssh2: ED25519 SHA256:abc
+Dec 14 11:59:00 web-01 sshd[45645]: Accepted publickey for dana from 10.0.1.22 port 58938 ssh2: ED25519 SHA256:abc
+Dec 14 12:20:00 web-01 sshd[62680]: Accepted password for root from 10.0.4.12 port 51515 ssh2
+Dec 14 12:22:00 web-01 sshd[46566]: Accepted publickey for dana from 10.0.1.22 port 51145 ssh2: ED25519 SHA256:abc
+Dec 14 12:23:00 web-01 sshd[6364]: Accepted publickey for yotam from 10.0.1.15 port 47998 ssh2: ED25519 SHA256:abc
+Dec 14 12:24:00 web-01 sshd[56048]: Accepted publickey for dana from 10.0.1.22 port 42253 ssh2: ED25519 SHA256:abc
+Dec 14 12:30:00 web-01 sshd[47964]: Accepted publickey for dana from 10.0.1.22 port 49325 ssh2: ED25519 SHA256:abc
+Dec 14 12:31:00 web-01 sshd[63092]: Accepted publickey for ops from 10.0.2.8 port 44056 ssh2: ED25519 SHA256:abc
+Dec 14 12:39:00 web-01 sshd[28468]: Accepted publickey for yotam from 10.0.1.15 port 49489 ssh2: ED25519 SHA256:abc
+Dec 14 12:43:00 web-01 sshd[11902]: Accepted publickey for dana from 10.0.1.22 port 42640 ssh2: ED25519 SHA256:abc
+Dec 14 12:44:00 web-01 sshd[19870]: Accepted publickey for dana from 10.0.1.22 port 54707 ssh2: ED25519 SHA256:abc
+Dec 14 12:58:00 web-01 sshd[3569]: Accepted publickey for dana from 10.0.1.22 port 53818 ssh2: ED25519 SHA256:abc
+Dec 14 13:00:00 web-01 sshd[12013]: Accepted publickey for dana from 10.0.1.22 port 51647 ssh2: ED25519 SHA256:abc

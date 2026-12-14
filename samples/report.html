@@ -1,0 +1,108 @@
+<!doctype html><html><head><meta charset="utf-8"><title>SOC triage report</title><style>
+body{font:15px system-ui;max-width:960px;margin:2rem auto;padding:0 1rem;background:#0f1115;color:#e6e6e6}
+article{background:#171a21;border:1px solid #333;border-left:5px solid;border-radius:8px;padding:1rem 1.2rem;margin:1rem 0}
+.tag{background:#262a33;border-radius:4px;padding:2px 6px;font-size:12px;margin-right:4px}
+.note{background:#2a2410;padding:.4rem .6rem;border-radius:6px} pre{white-space:pre-wrap;font-size:12px;color:#aaa}
+h2{margin:.2rem 0} h3{font-size:14px;margin:.8rem 0 .2rem}
+</style></head><body><h1>SOC log triage report</h1>
+<p>10 findings · engine <code>offline</code> · 132 SSH events · 692 web requests</p>
+<p>IPs to block: <code>192.0.2.77</code>, <code>198.51.100.150</code>, <code>198.51.100.23</code>, <code>203.0.113.200</code>, <code>203.0.113.45</code></p>
+<article style="border-left-color:#e5484d">
+<h2>1. Successful SSH login as &#x27;deploy&#x27; after 14 failures from the same IP</h2>
+<p><b>CRITICAL</b> · <code>192.0.2.77</code> · 2026-12-14T10:30:54 → 2026-12-14T10:31:30 · 6 events</p>
+<p><span class=tag>T1110.001 Brute Force: Password Guessing</span> <span class=tag>T1078 Valid Accounts</span></p>
+<p><b>🔴 Likely malicious</b>: A successful login followed a run of failures from the same IP: the attacker probably guessed the password.</p><p class=note>⚠️ Likely compromised credentials. Treat the account and host as compromised until proven otherwise.</p><p class=note>⚠️ The same IP also appears in findings from the other log source: likely one actor.</p>
+<h3>Actions</h3><ul><li>Escalate now: treat as an incident.</li><li>Disable the account and kill its active sessions (`pkill -u &lt;user&gt;`, check `who`/`last`).</li><li>Isolate the host or restrict its network access until it&#x27;s checked.</li><li>Rotate the password and any keys/secrets on the host.</li></ul><h3>Verify next</h3><ul><li>Commands run after login (shell history, auditd).</li><li>Persistence: new users, ~/.ssh/authorized_keys, cron jobs, systemd units.</li><li>Outbound connections from the host after the login time.</li></ul>
+<details><summary>Evidence</summary><pre>Dec 14 10:30:54 web-01 sshd[9409]: Failed password for deploy from 192.0.2.77 port 33009 ssh2
+Dec 14 10:31:00 web-01 sshd[56703]: Failed password for deploy from 192.0.2.77 port 33010 ssh2
+Dec 14 10:31:06 web-01 sshd[8134]: Failed password for deploy from 192.0.2.77 port 33011 ssh2
+Dec 14 10:31:12 web-01 sshd[35622]: Failed password for deploy from 192.0.2.77 port 33012 ssh2
+Dec 14 10:31:18 web-01 sshd[37924]: Failed password for deploy from 192.0.2.77 port 33013 ssh2
+Dec 14 10:31:30 web-01 sshd[17465]: Accepted password for deploy from 192.0.2.77 port 33099 ssh2</pre></details></article><article style="border-left-color:#e5484d">
+<h2>2. SQL injection attempts (1 request)</h2>
+<p><b>CRITICAL</b> · <code>192.0.2.77</code> · 2026-12-14T10:35:12 → 2026-12-14T10:35:12 · 1 events</p>
+<p><span class=tag>T1190 Exploit Public-Facing Application</span></p>
+<p><b>🔴 Likely malicious</b>: Request parameters contain SQL injection payloads. If any returned 200 with unusual response sizes, data may have leaked.</p><p class=note>⚠️ 1 injection attempts got HTTP 200: check whether data was returned.</p><p class=note>⚠️ The same IP also appears in findings from the other log source: likely one actor.</p>
+<h3>Actions</h3><ul><li>Block the IP at the WAF / load balancer.</li><li>Review the targeted endpoint: parameterized queries, input validation.</li></ul><h3>Verify next</h3><ul><li>Response sizes of the 200s vs normal requests.</li><li>Database logs for errors or unusual queries at those times.</li></ul>
+<details><summary>Evidence</summary><pre>192.0.2.77 - - [14/Dec/2026:10:35:12 +0200] &quot;GET /api/orders?id=1%27%20OR%201%3D1-- HTTP/1.1&quot; 200 6096 &quot;-&quot; &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/605.1.15&quot;</pre></details></article><article style="border-left-color:#e5484d">
+<h2>3. SQL injection attempts (5 requests)</h2>
+<p><b>CRITICAL</b> · <code>198.51.100.150</code> · 2026-12-14T11:30:00 → 2026-12-14T11:30:28 · 5 events</p>
+<p><span class=tag>T1190 Exploit Public-Facing Application</span></p>
+<p><b>🔴 Likely malicious</b>: Request parameters contain SQL injection payloads. If any returned 200 with unusual response sizes, data may have leaked.</p><p class=note>⚠️ 1 injection attempts got HTTP 200: check whether data was returned.</p>
+<h3>Actions</h3><ul><li>Block the IP at the WAF / load balancer.</li><li>Review the targeted endpoint: parameterized queries, input validation.</li></ul><h3>Verify next</h3><ul><li>Response sizes of the 200s vs normal requests.</li><li>Database logs for errors or unusual queries at those times.</li></ul>
+<details><summary>Evidence</summary><pre>198.51.100.150 - - [14/Dec/2026:11:30:00 +0200] &quot;GET /products?id=1%27%20OR%20%271%27=%271 HTTP/1.1&quot; 500 512 &quot;-&quot; &quot;sqlmap/1.8.2#stable (https://sqlmap.org)&quot;
+198.51.100.150 - - [14/Dec/2026:11:30:07 +0200] &quot;GET /products?id=1%20UNION%20SELECT%20username,password%20FROM%20users-- HTTP/1.1&quot; 200 48213 &quot;-&quot; &quot;sqlmap/1.8.2#stable (https://sqlmap.org)&quot;
+198.51.100.150 - - [14/Dec/2026:11:30:14 +0200] &quot;GET /products?id=1%20AND%20SLEEP(5) HTTP/1.1&quot; 500 512 &quot;-&quot; &quot;sqlmap/1.8.2#stable (https://sqlmap.org)&quot;
+198.51.100.150 - - [14/Dec/2026:11:30:21 +0200] &quot;GET /products?id=1;%20DROP%20TABLE%20orders HTTP/1.1&quot; 500 512 &quot;-&quot; &quot;sqlmap/1.8.2#stable (https://sqlmap.org)&quot;
+198.51.100.150 - - [14/Dec/2026:11:30:28 +0200] &quot;GET /products?id=1%27%20UNION%20SELECT%20table_name%20FROM%20information_schema.tables-- HTTP/1.1&quot; 500 512 &quot;-&quot; &quot;sqlmap/1.8.2#stable (https://sqlmap.org)&quot;</pre></details></article><article style="border-left-color:#f76b15">
+<h2>4. SSH brute force: 60 failed logins in 5 min</h2>
+<p><b>HIGH</b> · <code>203.0.113.45</code> · 2026-12-14T09:20:00 → 2026-12-14T09:22:57 · 60 events</p>
+<p><span class=tag>T1110.001 Brute Force: Password Guessing</span></p>
+<p><b>🔴 Likely malicious</b>: Many failed logins from one source in a short window: automated password guessing. No successful login from this IP was seen.</p>
+<h3>Actions</h3><ul><li>Block the source IP at the firewall / security group (or let fail2ban do it).</li><li>Make sure password authentication is disabled for SSH (keys only).</li></ul><h3>Verify next</h3><ul><li>Any successful login from this IP or its /24 later on?</li><li>Are the targeted usernames real accounts?</li></ul>
+<details><summary>Evidence</summary><pre>Dec 14 09:20:00 web-01 sshd[6010]: Failed password for admin from 203.0.113.45 port 50000 ssh2
+Dec 14 09:20:03 web-01 sshd[49234]: Failed password for admin from 203.0.113.45 port 50001 ssh2
+Dec 14 09:20:06 web-01 sshd[59812]: Failed password for admin from 203.0.113.45 port 50002 ssh2
+Dec 14 09:20:09 web-01 sshd[34830]: Failed password for admin from 203.0.113.45 port 50003 ssh2
+Dec 14 09:20:12 web-01 sshd[2083]: Failed password for admin from 203.0.113.45 port 50004 ssh2
+Dec 14 09:20:15 web-01 sshd[29745]: Failed password for admin from 203.0.113.45 port 50005 ssh2
+Dec 14 09:20:18 web-01 sshd[51949]: Failed password for admin from 203.0.113.45 port 50006 ssh2
+Dec 14 09:20:21 web-01 sshd[13956]: Failed password for admin from 203.0.113.45 port 50007 ssh2</pre></details></article><article style="border-left-color:#f76b15">
+<h2>5. SSH password spraying across 8 accounts</h2>
+<p><b>HIGH</b> · <code>198.51.100.23</code> · 2026-12-14T09:45:00 → 2026-12-14T09:47:20 · 15 events</p>
+<p><span class=tag>T1110.003 Brute Force: Password Spraying</span></p>
+<p><b>🔴 Likely malicious</b>: One source tried many different usernames: password spraying, typically a common password against a user list.</p>
+<h3>Actions</h3><ul><li>Block the source IP.</li><li>Check which targeted usernames exist; force password resets and enforce MFA for them.</li></ul><h3>Verify next</h3><ul><li>Did any of the targeted accounts log in successfully from anywhere unusual afterwards?</li></ul>
+<details><summary>Evidence</summary><pre>Dec 14 09:45:00 web-01 sshd[59915]: Invalid user root from 198.51.100.23 port 41000
+Dec 14 09:45:01 web-01 sshd[2925]: Failed password for invalid user root from 198.51.100.23 port 41000 ssh2
+Dec 14 09:45:20 web-01 sshd[53722]: Invalid user admin from 198.51.100.23 port 41001
+Dec 14 09:45:21 web-01 sshd[47738]: Failed password for invalid user admin from 198.51.100.23 port 41001 ssh2
+Dec 14 09:45:40 web-01 sshd[30822]: Invalid user ubuntu from 198.51.100.23 port 41002
+Dec 14 09:45:41 web-01 sshd[51640]: Failed password for invalid user ubuntu from 198.51.100.23 port 41002 ssh2
+Dec 14 09:46:00 web-01 sshd[7694]: Invalid user test from 198.51.100.23 port 41003
+Dec 14 09:46:01 web-01 sshd[23474]: Failed password for invalid user test from 198.51.100.23 port 41003 ssh2</pre></details></article><article style="border-left-color:#f76b15">
+<h2>6. Automated scanning</h2>
+<p><b>HIGH</b> · <code>192.0.2.77</code> · 2026-12-14T10:35:00 → 2026-12-14T10:35:08 · 3 events</p>
+<p><span class=tag>T1595.003 Active Scanning: Wordlist Scanning</span></p>
+<p><b>🟠 Suspicious</b>: Automated scanning for common files and admin panels. Internet-facing servers see this constantly; it matters only if something was found. This IP also shows up in other findings, so it&#x27;s not just background noise.</p><p class=note>⚠️ 3 requests got 404; probed: /.env, /.git/, /admin</p><p class=note>⚠️ This IP didn&#x27;t just scan: it also made exploitation or login attempts.</p><p class=note>⚠️ The same IP also appears in findings from the other log source: likely one actor.</p>
+<h3>Actions</h3><ul><li>Rate-limit or block the IP at the edge if noisy.</li><li>Make sure none of the probed paths actually exist publicly (.env, .git, admin panels).</li></ul><h3>Verify next</h3><ul><li>Any probed path that returned 200?</li></ul>
+<details><summary>Evidence</summary><pre>192.0.2.77 - - [14/Dec/2026:10:35:00 +0200] &quot;GET /.env HTTP/1.1&quot; 404 8622 &quot;-&quot; &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/605.1.15&quot;
+192.0.2.77 - - [14/Dec/2026:10:35:04 +0200] &quot;GET /.git/config HTTP/1.1&quot; 404 6671 &quot;-&quot; &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/605.1.15&quot;
+192.0.2.77 - - [14/Dec/2026:10:35:08 +0200] &quot;GET /admin HTTP/1.1&quot; 404 3728 &quot;-&quot; &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/605.1.15&quot;</pre></details></article><article style="border-left-color:#f76b15">
+<h2>7. Automated scanning with sqlmap</h2>
+<p><b>HIGH</b> · <code>198.51.100.150</code> · 2026-12-14T11:30:00 → 2026-12-14T11:30:28 · 5 events</p>
+<p><span class=tag>T1595.002 Active Scanning: Vulnerability Scanning</span></p>
+<p><b>🟠 Suspicious</b>: Automated scanning for common files and admin panels. Internet-facing servers see this constantly; it matters only if something was found. This IP also shows up in other findings, so it&#x27;s not just background noise.</p><p class=note>⚠️ 0 requests got 404; probed: n/a</p><p class=note>⚠️ This IP didn&#x27;t just scan: it also made exploitation or login attempts.</p>
+<h3>Actions</h3><ul><li>Rate-limit or block the IP at the edge if noisy.</li><li>Make sure none of the probed paths actually exist publicly (.env, .git, admin panels).</li></ul><h3>Verify next</h3><ul><li>Any probed path that returned 200?</li></ul>
+<details><summary>Evidence</summary><pre>198.51.100.150 - - [14/Dec/2026:11:30:00 +0200] &quot;GET /products?id=1%27%20OR%20%271%27=%271 HTTP/1.1&quot; 500 512 &quot;-&quot; &quot;sqlmap/1.8.2#stable (https://sqlmap.org)&quot;
+198.51.100.150 - - [14/Dec/2026:11:30:07 +0200] &quot;GET /products?id=1%20UNION%20SELECT%20username,password%20FROM%20users-- HTTP/1.1&quot; 200 48213 &quot;-&quot; &quot;sqlmap/1.8.2#stable (https://sqlmap.org)&quot;
+198.51.100.150 - - [14/Dec/2026:11:30:14 +0200] &quot;GET /products?id=1%20AND%20SLEEP(5) HTTP/1.1&quot; 500 512 &quot;-&quot; &quot;sqlmap/1.8.2#stable (https://sqlmap.org)&quot;
+198.51.100.150 - - [14/Dec/2026:11:30:21 +0200] &quot;GET /products?id=1;%20DROP%20TABLE%20orders HTTP/1.1&quot; 500 512 &quot;-&quot; &quot;sqlmap/1.8.2#stable (https://sqlmap.org)&quot;
+198.51.100.150 - - [14/Dec/2026:11:30:28 +0200] &quot;GET /products?id=1%27%20UNION%20SELECT%20table_name%20FROM%20information_schema.tables-- HTTP/1.1&quot; 500 512 &quot;-&quot; &quot;sqlmap/1.8.2#stable (https://sqlmap.org)&quot;</pre></details></article><article style="border-left-color:#f76b15">
+<h2>8. Path traversal / file read attempts (3 requests)</h2>
+<p><b>HIGH</b> · <code>203.0.113.200</code> · 2026-12-14T11:50:00 → 2026-12-14T11:50:10 · 3 events</p>
+<p><span class=tag>T1190 Exploit Public-Facing Application</span> <span class=tag>T1083 File and Directory Discovery</span></p>
+<p><b>🔴 Likely malicious</b>: Requests try to read files outside the web root (../, /etc/passwd).</p>
+<h3>Actions</h3><ul><li>Block the IP.</li><li>Verify the app normalizes paths and doesn&#x27;t serve files from user input.</li></ul><h3>Verify next</h3><ul><li>Did any traversal request return 200 with a non-error body size?</li></ul>
+<details><summary>Evidence</summary><pre>203.0.113.200 - - [14/Dec/2026:11:50:00 +0200] &quot;GET /download?file=../../../../etc/passwd HTTP/1.1&quot; 400 120 &quot;-&quot; &quot;curl/8.4.0&quot;
+203.0.113.200 - - [14/Dec/2026:11:50:05 +0200] &quot;GET /static/..%2f..%2f..%2fetc/passwd HTTP/1.1&quot; 400 120 &quot;-&quot; &quot;curl/8.4.0&quot;
+203.0.113.200 - - [14/Dec/2026:11:50:10 +0200] &quot;GET /download?file=..\..\windows\win.ini HTTP/1.1&quot; 400 120 &quot;-&quot; &quot;curl/8.4.0&quot;</pre></details></article><article style="border-left-color:#ffc53d">
+<h2>9. Automated scanning with nikto</h2>
+<p><b>MEDIUM</b> · <code>203.0.113.99</code> · 2026-12-14T11:00:00 → 2026-12-14T11:01:19 · 80 events</p>
+<p><span class=tag>T1595.002 Active Scanning: Vulnerability Scanning</span></p>
+<p><b>🟢 Likely benign</b>: Automated scanning for common files and admin panels. Internet-facing servers see this constantly; it matters only if something was found.</p><p class=note>⚠️ 80 requests got 404; probed: /.env, /.git/, /admin, /config.php, /phpmyadmin, /server-status, /wp-admin, /wp-login</p>
+<h3>Actions</h3><ul><li>Rate-limit or block the IP at the edge if noisy.</li><li>Make sure none of the probed paths actually exist publicly (.env, .git, admin panels).</li></ul><h3>Verify next</h3><ul><li>Any probed path that returned 200?</li></ul>
+<details><summary>Evidence</summary><pre>203.0.113.99 - - [14/Dec/2026:11:00:00 +0200] &quot;GET /.env?x=0 HTTP/1.1&quot; 404 162 &quot;-&quot; &quot;Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000123)&quot;
+203.0.113.99 - - [14/Dec/2026:11:00:01 +0200] &quot;GET /admin HTTP/1.1&quot; 404 162 &quot;-&quot; &quot;Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000123)&quot;
+203.0.113.99 - - [14/Dec/2026:11:00:02 +0200] &quot;GET /phpmyadmin/ HTTP/1.1&quot; 404 162 &quot;-&quot; &quot;Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000123)&quot;
+203.0.113.99 - - [14/Dec/2026:11:00:03 +0200] &quot;GET /.env?x=3 HTTP/1.1&quot; 404 162 &quot;-&quot; &quot;Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000123)&quot;
+203.0.113.99 - - [14/Dec/2026:11:00:04 +0200] &quot;GET /backup.zip HTTP/1.1&quot; 404 162 &quot;-&quot; &quot;Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000123)&quot;
+203.0.113.99 - - [14/Dec/2026:11:00:05 +0200] &quot;GET /server-status HTTP/1.1&quot; 404 162 &quot;-&quot; &quot;Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000123)&quot;
+203.0.113.99 - - [14/Dec/2026:11:00:06 +0200] &quot;GET /server-status?x=6 HTTP/1.1&quot; 404 162 &quot;-&quot; &quot;Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000123)&quot;
+203.0.113.99 - - [14/Dec/2026:11:00:07 +0200] &quot;GET /wp-login.php HTTP/1.1&quot; 404 162 &quot;-&quot; &quot;Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000123)&quot;</pre></details></article><article style="border-left-color:#ffc53d">
+<h2>10. Direct SSH login as root</h2>
+<p><b>MEDIUM</b> · <code>10.0.4.12</code> · 2026-12-14T12:20:00 → 2026-12-14T12:20:00 · 1 events</p>
+<p><span class=tag>T1078.003 Valid Accounts: Local Accounts</span></p>
+<p><b>🟠 Suspicious</b>: Direct root login over SSH. It may be legitimate admin work, but it&#x27;s poor practice and hides who acted.</p><p class=note>⚠️ Root login over SSH should normally be disabled (PermitRootLogin no).</p><p class=note>⚠️ Source is an internal address: possible lateral movement or a compromised internal host.</p>
+<h3>Actions</h3><ul><li>Confirm with the team who logged in.</li><li>Set `PermitRootLogin no` and use named accounts with sudo.</li></ul><h3>Verify next</h3><ul><li>Which internal host owns this IP, and who was using it at that time?</li><li>Is this source IP a known admin/VPN address?</li></ul>
+<details><summary>Evidence</summary><pre>Dec 14 12:20:00 web-01 sshd[62680]: Accepted password for root from 10.0.4.12 port 51515 ssh2</pre></details></article></body></html>
