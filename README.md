@@ -1,5 +1,7 @@
 # SOC Log Triage
 
+[![CI](https://github.com/yotambt1/soc-log-triage/actions/workflows/ci.yml/badge.svg)](https://github.com/yotambt1/soc-log-triage/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
+
 Finds attacks in SSH and web server logs, maps each one to MITRE ATT&CK, and gives every finding an analyst-style verdict (likely malicious, suspicious or likely benign) with concrete next steps. Detection is deterministic rules; the judgment call is made by Claude, with a rule-based playbook when there's no API key.
 
 ```mermaid
