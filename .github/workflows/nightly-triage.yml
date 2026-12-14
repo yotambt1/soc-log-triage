@@ -22,8 +22,8 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # optional; offline mode without it
         run: |
           python -m triage --auth samples/auth.log --web samples/access.log --year 2026 \
-            --format md -o report.md --fail-on critical || echo "CRITICAL=1" >> $GITHUB_ENV
-          cat report.md >> $GITHUB_STEP_SUMMARY
+            --format md -o report.md --fail-on critical || echo "CRITICAL=1" >> "$GITHUB_ENV"
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         with:
           name: triage-report
