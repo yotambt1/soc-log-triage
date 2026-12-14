@@ -12,8 +12,8 @@ jobs:
   triage:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
@@ -24,7 +24,7 @@ jobs:
           python -m triage --auth samples/auth.log --web samples/access.log --year 2026 \
             --format md -o report.md --fail-on critical || echo "CRITICAL=1" >> $GITHUB_ENV
           cat report.md >> $GITHUB_STEP_SUMMARY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: triage-report
           path: report.md
